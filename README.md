@@ -114,3 +114,9 @@ data/                   generated at runtime (gitignored)
 - **Music needs FFmpeg** — install FFmpeg and make sure `ffmpeg` is on your PATH (`ffmpeg -version` should work). Voice encoding uses `opusscript` (pure JS, no compiler needed).
 - Global slash commands can take up to ~1h to propagate; set `DEV_GUILD_ID` to test instantly.
 - AI works fully offline (rule-based brain) until you add `AI_API_KEY`.
+
+## 8. Windows quick start
+
+- **install.bat** — checks for Node.js, runs `npm install`, and creates `.env` from the template.
+- **run.bat** — starts Nova (bot + dashboard + console). Double-click it.
+- **commands.bat** — lists all slash commands by category (same as `npm run commands`).
