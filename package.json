@@ -1,0 +1,29 @@
+{
+  "name": "nova-discord-bot",
+  "version": "1.0.0",
+  "description": "All-in-one Discord bot: AI chat, music (/play), automod, 80+ slash commands, public dashboard and live console. Built with Node.js (npm).",
+  "main": "src/index.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "dashboard": "node src/index.js --dashboard-only"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "opusscript": "^0.1.1",
+    "@discordjs/voice": "^0.17.0",
+    "discord.js": "^14.16.3",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.0",
+    "play-dl": "^1.9.7",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}

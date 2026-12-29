@@ -1,0 +1,21 @@
+<%- include('partials/header', { title, page }) %>
+<section class="hero small">
+  <h1>Commands</h1>
+  <p><span id="count"><%= commands.length %></span> slash commands. Search by name, description or category.</p>
+  <input id="search" class="search" type="search" placeholder="Search commands… e.g. play, ban, giveaway" autofocus>
+</section>
+<section id="cmdlist" class="cmd-grid">
+<% commands.forEach((c) => { %>
+  <article class="cmd" data-search="<%= (c.name + ' ' + c.description + ' ' + c.category + ' ' + c.subcommands.join(' ')).toLowerCase() %>">
+    <div class="cmd-head">
+      <code>/<%= c.name %></code>
+      <span class="tag"><%= c.category %></span>
+      <% if (c.ownerOnly) { %><span class="tag warn">owner</span><% } %>
+    </div>
+    <p><%= c.description %></p>
+    <% if (c.subcommands.length) { %><div class="subs"><% c.subcommands.forEach((s) => { %><code>/<%= c.name %> <%= s %></code> <% }) %></div><% } %>
+  </article>
+<% }) %>
+</section>
+<p class="empty" id="empty" hidden>No commands match your search.</p>
+<%- include('partials/footer') %>

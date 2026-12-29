@@ -1,0 +1,26 @@
+<%- include('partials/header', { title, page }) %>
+<section class="console-wrap">
+  <div class="console-head">
+    <h1>Console</h1>
+    <div class="conn" id="conn">connecting…</div>
+    <a class="btn ghost small" href="/logout">Log out</a>
+  </div>
+  <div class="quick">
+    <button data-cmd="status">Status</button>
+    <button data-cmd="stats">Stats</button>
+    <button data-cmd="guilds 10">Top guilds</button>
+    <button data-cmd="logs 20">Recent logs</button>
+    <button data-cmd="reload">Reload commands</button>
+    <button data-cmd="uptime">Uptime</button>
+    <button data-cmd="help">Help</button>
+    <button class="danger" data-cmd="restart" data-confirm="Restart the bot process?">Restart</button>
+    <button class="danger" data-cmd="shutdown" data-confirm="Shut the bot down?">Shutdown</button>
+  </div>
+  <div id="term" class="term" tabindex="0"></div>
+  <form id="form" class="term-input" autocomplete="off">
+    <span class="prompt">nova&gt;</span>
+    <input id="input" placeholder="type a command — try: help" autofocus>
+  </form>
+</section>
+<script>window.NOVA_CONSOLE = { token: <%- JSON.stringify(token) %> };</script>
+<%- include('partials/footer') %>

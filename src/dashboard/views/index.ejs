@@ -1,0 +1,34 @@
+<%- include('partials/header', { title, page }) %>
+<section class="hero">
+  <h1>Nova</h1>
+  <p>AI chat, music, automod, leveling, economy, giveaways, tickets and <strong><%= stats.commands %></strong> slash commands — all in one bot.</p>
+  <div class="status <%= stats.online ? 'on' : 'off' %>" id="status">
+    <span class="dot"></span> <span id="statusText"><%= stats.online ? 'Online' : 'Offline' %></span>
+  </div>
+  <div class="actions">
+    <a class="btn" href="/commands">Browse commands</a>
+    <a class="btn ghost" href="/login">Admin console</a>
+  </div>
+</section>
+
+<section class="grid" id="stats">
+  <div class="card"><div class="label">Servers</div><div class="value" data-k="guilds"><%= stats.guilds %></div></div>
+  <div class="card"><div class="label">Members</div><div class="value" data-k="members"><%= stats.members %></div></div>
+  <div class="card"><div class="label">Commands</div><div class="value" data-k="commands"><%= stats.commands %></div></div>
+  <div class="card"><div class="label">Ping</div><div class="value" data-k="ping"><%= stats.ping == null ? '—' : stats.ping + ' ms' %></div></div>
+  <div class="card"><div class="label">Uptime</div><div class="value" data-k="uptimeSec"><%= Math.floor(stats.uptimeSec / 60) %> min</div></div>
+  <div class="card"><div class="label">AI</div><div class="value"><%= stats.aiMode === 'api' ? stats.aiModel : 'Offline brain' %></div></div>
+</section>
+
+<section class="panel">
+  <h2>Features</h2>
+  <ul class="features">
+    <li>🤖 <b>AI chat</b> — <code>/ask</code>, or talk in the AI channel. Works offline too.</li>
+    <li>🎵 <b>Music</b> — <code>/play</code>, queue, loop, shuffle, volume.</li>
+    <li>🛡️ <b>Automod</b> — spam, invites, links, caps, mentions, bad words, escalating punishments.</li>
+    <li>⭐ <b>Leveling & 🪙 economy</b> — XP ranks, daily/work/gamble, shop roles.</li>
+    <li>🎉 <b>Giveaways</b> and 🎫 <b>tickets</b> with transcripts.</li>
+    <li>🧰 <b>Moderation</b>, utility and fun commands.</li>
+  </ul>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,67 @@
+:root { --bg:#0f1115; --panel:#171a21; --card:#1e222b; --line:#2a2f3a; --text:#e6e9ef; --muted:#8b93a7; --accent:#5865f2; --ok:#57f287; --warn:#fee75c; --bad:#ed4245; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: radial-gradient(1200px 600px at 10% -10%, #1d2140 0%, var(--bg) 60%); color: var(--text); min-height:100vh; display:flex; flex-direction:column; }
+a { color: #9fb0ff; text-decoration:none; }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; background:#0b0d12; padding:2px 6px; border-radius:6px; font-size: .9em; }
+.topbar { display:flex; align-items:center; justify-content:space-between; padding:14px 28px; border-bottom:1px solid var(--line); background: rgba(15,17,21,.8); backdrop-filter: blur(8px); position:sticky; top:0; z-index:5; }
+.brand { font-weight:800; font-size:1.2rem; color: var(--text); }
+nav a { margin-left:18px; color: var(--muted); font-weight:600; }
+nav a.active, nav a:hover { color: var(--text); }
+main { flex:1; width:min(1100px, 92vw); margin: 0 auto; padding: 32px 0 48px; }
+.hero { text-align:center; padding: 36px 0 24px; }
+.hero.small { padding: 12px 0 18px; }
+.hero h1 { font-size: 2.6rem; margin: 0 0 8px; background: linear-gradient(90deg,#8ea2ff,#c77dff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hero p { color: var(--muted); max-width: 680px; margin: 0 auto; line-height:1.5; }
+.status { display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding:6px 12px; border-radius:999px; background:var(--card); border:1px solid var(--line); font-size:.9rem; }
+.dot { width:9px; height:9px; border-radius:50%; background: var(--muted); }
+.status.on .dot { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+.status.off .dot { background: var(--bad); }
+.actions { margin-top:18px; display:flex; gap:12px; justify-content:center; }
+.btn { display:inline-block; background: var(--accent); color:#fff; border:0; padding:10px 18px; border-radius:10px; font-weight:700; cursor:pointer; font-size:.95rem; }
+.btn:hover { filter: brightness(1.1); }
+.btn.ghost { background: transparent; border:1px solid var(--line); color: var(--text); }
+.btn.small { padding:6px 12px; font-size:.85rem; }
+.grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap:14px; margin: 18px 0; }
+.card { background: var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+.label { color: var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
+.value { font-size:1.6rem; font-weight:800; margin-top:6px; }
+.panel { background: var(--panel); border:1px solid var(--line); border-radius:14px; padding: 20px 24px; margin-top: 18px; }
+.panel h2 { margin-top:0; }
+.features { line-height:1.9; padding-left: 0; list-style:none; }
+.search { width:100%; padding:14px 16px; border-radius:12px; border:1px solid var(--line); background: var(--card); color: var(--text); font-size:1rem; margin-top:10px; outline:none; }
+.search:focus { border-color: var(--accent); }
+.cmd-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap:12px; margin-top:16px; }
+.cmd { background: var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+.cmd-head { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.cmd-head code { font-weight:700; color:#c9d3ff; }
+.cmd p { color: var(--muted); margin: 8px 0; font-size:.92rem; }
+.subs { display:flex; gap:6px; flex-wrap:wrap; }
+.subs code { font-size:.78rem; }
+.tag { font-size:.72rem; padding:2px 8px; border-radius:999px; background:#262b37; color: var(--muted); }
+.tag.warn { background: rgba(254,231,92,.15); color: var(--warn); }
+.empty { color: var(--muted); text-align:center; }
+.login { max-width: 380px; margin: 60px auto; text-align:center; }
+.login form { display:flex; flex-direction:column; gap:12px; }
+.login input { padding:12px; border-radius:10px; border:1px solid var(--line); background: var(--card); color: var(--text); }
+.alert { background: rgba(237,66,69,.15); color:#ffb3b4; padding:10px; border-radius:10px; margin:10px 0; }
+.console-wrap { display:flex; flex-direction:column; gap:12px; }
+.console-head { display:flex; align-items:center; gap:14px; }
+.console-head h1 { margin:0; font-size:1.6rem; flex:1; }
+.conn { font-size:.8rem; padding:4px 10px; border-radius:999px; background: var(--card); color: var(--muted); border:1px solid var(--line); }
+.conn.ok { color: var(--ok); }
+.conn.bad { color: var(--bad); }
+.quick { display:flex; flex-wrap:wrap; gap:8px; }
+.quick button { background: var(--card); color: var(--text); border:1px solid var(--line); padding:8px 12px; border-radius:9px; cursor:pointer; font-weight:600; }
+.quick button:hover { border-color: var(--accent); }
+.quick button.danger { color: #ffb3b4; }
+.term { background:#07080b; border:1px solid var(--line); border-radius:12px; height: 56vh; overflow-y:auto; padding:14px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size:.85rem; line-height:1.5; white-space: pre-wrap; word-break: break-word; }
+.term .l-line { color:#d3d8e4; }
+.term .l-cmd { color:#9fb0ff; font-weight:700; }
+.term .l-banner { color: var(--ok); }
+.term .l-err { color: #ff8a8c; }
+.term .log-INFO { color:#7aa2ff; } .term .log-WARN { color: var(--warn); } .term .log-ERROR { color:#ff8a8c; } .term .log-CMD { color:#c792ea; } .term .log-READY { color: var(--ok); } .term .log-DEBUG { color: var(--muted); }
+.term-input { display:flex; align-items:center; gap:10px; background:#07080b; border:1px solid var(--line); border-radius:12px; padding:10px 14px; }
+.term-input .prompt { color: var(--ok); font-family: ui-monospace, Menlo, Consolas, monospace; font-weight:700; }
+.term-input input { flex:1; background: transparent; border:0; outline:none; color: var(--text); font-family: ui-monospace, Menlo, Consolas, monospace; font-size:.95rem; }
+.footer { text-align:center; color: var(--muted); font-size:.8rem; padding: 18px; border-top: 1px solid var(--line); }
+@media (max-width: 600px) { nav a { margin-left: 10px; } .hero h1 { font-size: 2rem; } }
